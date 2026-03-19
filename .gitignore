@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+env/
+venv/
+.env
+
+# System
+.DS_Store
+Thumbs.db
+
+# Media/Exports
+landmarks.json
+*.png
+*.webm
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,24 @@
+{
+  "name": "astral-hands",
+  "version": "1.0.0",
+  "description": "Real-time gesture-reactive particle system using MediaPipe and Three.js",
+  "main": "app.js",
+  "scripts": {
+    "start": "python run_app.py"
+  },
+  "keywords": [
+    "mediapipe",
+    "threejs",
+    "particles",
+    "gesture-recognition",
+    "webgl",
+    "ai",
+    "interactive"
+  ],
+  "author": "samore141025",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/samore141025/astral-hands"
+  }
+}

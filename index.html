@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandGestureTracker | AI Particle Controller</title>
+    <!-- MediaPipe CDNs -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    
+    <!-- Three.js CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <p>Calibrating camera...</p>
+    </div>
+
+    <div class="container">
+        <!-- Sidebar Panel -->
+        <aside id="ui-panel">
+            <header>
+                <h1>HandGestureTracker</h1>
+                <div id="fps-counter">FPS: 60</div>
+            </header>
+
+            <div class="webcam-container">
+                <video id="webcam-input" playsinline style="display: none;"></video>
+                <canvas id="hand-canvas"></canvas>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="label">Finger Count</span>
+                    <span id="finger-count" class="value">0/10</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Gesture</span>
+                    <span id="gesture-name" class="value">NONE</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Status</span>
+                    <span id="tracking-status" class="value">No hand</span>
+                </div>
+            </div>
+
+            <div id="debug-info" class="debug-panel hidden">
+                <h3>Landmark Coordinates</h3>
+                <div id="landmark-data"></div>
+            </div>
+
+            <div class="controls">
+                <button id="btn-screenshot" title="Capture Image">📸 Screenshot</button>
+                <button id="btn-record" title="Record 5s Clip">🎥 Record Demo</button>
+                <button id="btn-export" title="Export Landmarks">📊 Export JSON</button>
+                <button id="btn-sound" title="Toggle Sound">🔊 Sound: ON</button>
+                <button id="btn-debug" title="Toggle Debug (F1)">🛠️ Debug Mode</button>
+            </div>
+
+            <footer>
+                <p>Created by samore141025</p>
+            </footer>
+        </aside>
+
+        <!-- Main Particle Canvas -->
+        <main id="main-canvas-container">
+            <canvas id="particles-canvas"></canvas>
+            <div class="overlay-text" id="gesture-overlay">Gesture Detected</div>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
